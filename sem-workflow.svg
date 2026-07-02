@@ -1,0 +1,31 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760" role="img" aria-labelledby="title desc">
+  <title id="title">SEM 基本原理与工作流程</title>
+  <desc id="desc">电子枪、透镜、扫描线圈、样品、探测器、放大器与显示屏组成扫描电子显微镜成像流程。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10 Z" fill="#394642"/></marker>
+    <linearGradient id="beam" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8754b7" stop-opacity="0.2"/><stop offset="1" stop-color="#8754b7" stop-opacity="0.9"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#14201d" flood-opacity="0.12"/></filter>
+  </defs>
+  <rect width="1100" height="760" fill="#f7f8f5"/>
+  <text x="310" y="68" font-family="Microsoft YaHei, PingFang SC, Arial" font-size="44" font-weight="800" fill="#14201d">SEM 基本原理与工作流程</text>
+  <g font-family="Microsoft YaHei, PingFang SC, Arial" font-size="24" fill="#14201d" font-weight="700">
+    <g transform="translate(520 95)" filter="url(#shadow)"><rect x="-42" y="0" width="84" height="120" rx="22" fill="#dfe7e6" stroke="#14201d" stroke-width="3"/><path d="M-24 48 L0 92 L24 48 Z" fill="#8754b7" opacity="0.75"/></g>
+    <text x="315" y="158">电子枪</text><text x="315" y="188" font-family="Arial" font-size="18" font-weight="400" fill="#5a6762">Electron gun</text><line x1="430" y1="151" x2="474" y2="151" stroke="#394642" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M520 190 L478 355 L520 520 L562 355 Z" fill="url(#beam)" stroke="#8754b7" stroke-width="3" opacity="0.82"/>
+    <text x="640" y="245">电子束</text><text x="640" y="275" font-family="Arial" font-size="18" font-weight="400" fill="#5a6762">Electron beam</text><line x1="632" y1="238" x2="548" y2="238" stroke="#394642" stroke-width="2" marker-end="url(#arrow)"/>
+    <g transform="translate(520 285)"><path d="M-140 -28 A140 42 0 0 1 140 -28 L105 30 A105 35 0 0 0 -105 30 Z" fill="#dfe7e6" stroke="#14201d" stroke-width="3"/><rect x="-96" y="-10" width="22" height="62" fill="#d8934a" stroke="#14201d"/><rect x="74" y="-10" width="22" height="62" fill="#d8934a" stroke="#14201d"/></g>
+    <text x="170" y="308">电磁透镜</text><text x="120" y="338" font-family="Arial" font-size="18" font-weight="400" fill="#5a6762">Electromagnetic lenses</text><line x1="330" y1="300" x2="380" y2="292" stroke="#394642" stroke-width="2" marker-end="url(#arrow)"/>
+    <g transform="translate(520 432)"><ellipse cx="0" cy="0" rx="150" ry="40" fill="#dfe7e6" stroke="#14201d" stroke-width="3"/><ellipse cx="0" cy="0" rx="92" ry="24" fill="#f7f8f5" stroke="#14201d" stroke-width="2"/><rect x="-126" y="-18" width="32" height="64" fill="#d8934a" stroke="#14201d"/><rect x="94" y="-18" width="32" height="64" fill="#d8934a" stroke="#14201d"/></g>
+    <text x="185" y="442">扫描线圈</text><text x="148" y="472" font-family="Arial" font-size="18" font-weight="400" fill="#5a6762">Scanning coils</text><line x1="330" y1="435" x2="374" y2="432" stroke="#394642" stroke-width="2" marker-end="url(#arrow)"/>
+    <g transform="translate(520 575)" filter="url(#shadow)"><path d="M-180 0 L50 -68 L230 0 L0 78 Z" fill="#dfe7e6" stroke="#14201d" stroke-width="3"/><path d="M-88 10 C-28 -18 28 -18 92 10" fill="none" stroke="#8754b7" stroke-width="5"/><path d="M-92 30 C-28 2 30 2 95 30" fill="none" stroke="#8754b7" stroke-width="5"/><path d="M-95 50 C-26 22 34 22 104 50" fill="none" stroke="#8754b7" stroke-width="5"/></g>
+    <text x="145" y="578">样品表面</text><text x="126" y="608" font-family="Arial" font-size="18" font-weight="400" fill="#5a6762">Sample surface</text><line x1="310" y1="572" x2="352" y2="566" stroke="#394642" stroke-width="2" marker-end="url(#arrow)"/>
+    <g transform="translate(790 448)" filter="url(#shadow)"><rect x="0" y="0" width="96" height="96" rx="8" fill="#dfe7e6" stroke="#14201d" stroke-width="3"/><circle cx="48" cy="48" r="28" fill="#8754b7" opacity="0.65"/></g>
+    <text x="890" y="430">信号探测器</text><text x="890" y="460" font-family="Arial" font-size="18" font-weight="400" fill="#5a6762">Signal detector</text>
+    <line x1="620" y1="542" x2="790" y2="490" stroke="#394642" stroke-width="2" marker-end="url(#arrow)"/><line x1="640" y1="565" x2="790" y2="505" stroke="#394642" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M888 496 L985 496 L985 615 L930 615" fill="none" stroke="#394642" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M835 626 L900 595 L900 657 Z" fill="#dfe7e6" stroke="#14201d" stroke-width="3"/><text x="918" y="636">放大器</text><text x="918" y="666" font-family="Arial" font-size="18" font-weight="400" fill="#5a6762">Amplifier</text>
+    <g transform="translate(390 650)"><rect x="0" y="0" width="260" height="78" rx="8" fill="#394642"/><rect x="14" y="12" width="232" height="48" fill="#dfe7e6"/><path d="M28 45 C68 12 110 60 150 28 S210 34 232 18" stroke="#707b78" stroke-width="8" fill="none"/><path d="M20 66 L240 66" stroke="#8754b7" stroke-width="3"/><path d="M20 72 L240 72" stroke="#8754b7" stroke-width="3"/></g>
+    <text x="450" y="748">显示屏</text>
+    <path d="M835 626 L650 690" fill="none" stroke="#394642" stroke-width="3" marker-end="url(#arrow)"/>
+  </g>
+</svg>

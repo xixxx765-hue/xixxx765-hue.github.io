@@ -1,0 +1,760 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>季萌 | 结构生物学与 AI 蛋白设计</title>
+  <meta name="description" content="季萌的个人主页：北京大学基础医学院结构生物学博士，研究方向包括 Cryo-EM、CRISPR 工具开发、AI 蛋白设计、真菌基因组编辑与膜蛋白结构功能研究。">
+  <style>
+    :root {
+      --bg: #f7f8f5;
+      --ink: #14201d;
+      --muted: #5a6762;
+      --line: #dce3dc;
+      --panel: #ffffff;
+      --accent: #1f7668;
+      --accent-2: #b9522f;
+      --soft: #e7f1ed;
+      --soft-2: #f2ebe5;
+      --shadow: 0 18px 45px rgba(20, 32, 29, 0.08);
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(31, 118, 104, 0.16), transparent 34rem),
+        linear-gradient(180deg, #fbfcf9 0%, var(--bg) 44%, #fff 100%);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      min-height: 100vh;
+    }
+
+    .shell {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(18px);
+      background: rgba(247, 248, 245, 0.78);
+      border-bottom: 1px solid rgba(220, 227, 220, 0.8);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), #244d48);
+      box-shadow: 0 10px 24px rgba(31, 118, 104, 0.22);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 92px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(330px, 0.92fr);
+      gap: 52px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 30px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      max-width: 780px;
+      font-size: clamp(42px, 6vw, 78px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .hero-text {
+      max-width: 720px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .button.primary {
+      color: #fff;
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 14px 30px rgba(31, 118, 104, 0.22);
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      min-height: 520px;
+      background: #10211f;
+      box-shadow: var(--shadow);
+    }
+
+    .molecule {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(150deg, rgba(16, 33, 31, 0.2), rgba(16, 33, 31, 0.92)),
+        url("data:image/svg+xml,%3Csvg width='900' height='900' viewBox='0 0 900 900' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='900' height='900' fill='%23122421'/%3E%3Cg fill='none' stroke='%235ab8a7' stroke-opacity='.32' stroke-width='2'%3E%3Cpath d='M94 612 C210 448 322 686 454 505 S718 298 816 424'/%3E%3Cpath d='M64 288 C180 198 273 391 401 291 S625 94 793 204'/%3E%3Cpath d='M177 756 C306 635 408 806 545 659 S734 492 854 589'/%3E%3C/g%3E%3Cg fill='%23e7f1ed' fill-opacity='.9'%3E%3Ccircle cx='94' cy='612' r='10'/%3E%3Ccircle cx='240' cy='497' r='7'/%3E%3Ccircle cx='454' cy='505' r='13'/%3E%3Ccircle cx='645' cy='365' r='8'/%3E%3Ccircle cx='816' cy='424' r='12'/%3E%3Ccircle cx='64' cy='288' r='8'/%3E%3Ccircle cx='401' cy='291' r='12'/%3E%3Ccircle cx='793' cy='204' r='9'/%3E%3Ccircle cx='177' cy='756' r='10'/%3E%3Ccircle cx='545' cy='659' r='13'/%3E%3Ccircle cx='854' cy='589' r='8'/%3E%3C/g%3E%3Cg fill='%23b9522f' fill-opacity='.85'%3E%3Ccircle cx='322' cy='686' r='6'/%3E%3Ccircle cx='625' cy='94' r='6'/%3E%3Ccircle cx='734' cy='492' r='6'/%3E%3C/g%3E%3C/svg%3E") center / cover;
+    }
+
+    .hero-card-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 520px;
+      padding: 32px;
+      color: #fff;
+    }
+
+    .profile-chip {
+      width: fit-content;
+      margin-bottom: auto;
+      padding: 8px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+    }
+
+    .hero-card h2 {
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    .hero-card p {
+      margin-top: 12px;
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .stat {
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 22px;
+    }
+
+    .stat span {
+      color: rgba(255, 255, 255, 0.66);
+      font-size: 12px;
+    }
+
+    section {
+      padding: 70px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.15;
+    }
+
+    .section-head p {
+      max-width: 560px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: 0 10px 28px rgba(20, 32, 29, 0.04);
+    }
+
+    .card h3 {
+      font-size: 20px;
+      line-height: 1.35;
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+    }
+
+    .meta {
+      margin-bottom: 10px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 0 11px;
+      border-radius: 999px;
+      color: #24544d;
+      background: var(--soft);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 20px;
+      padding: 22px;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 8px 26px rgba(20, 32, 29, 0.05);
+    }
+
+    .time {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .project {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 24px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+
+    .project + .project {
+      margin-top: 18px;
+    }
+
+    .project ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .project li + li {
+      margin-top: 8px;
+    }
+
+    .publication {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .pub-index {
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--accent);
+      font-weight: 800;
+    }
+
+    .contact-band {
+      padding: 42px;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(135deg, #173632, #1f7668);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-band h2 {
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.15;
+    }
+
+    .contact-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .contact-item {
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .contact-item span {
+      display: block;
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 12px;
+    }
+
+    footer {
+      padding: 28px 0 46px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .grid.two,
+      .grid.three,
+      .project,
+      .contact-list {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 58px;
+      }
+
+      .hero-card,
+      .hero-card-content {
+        min-height: 430px;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head p {
+        margin-top: 10px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .nav-inner {
+        min-height: 62px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-bottom: 48px;
+      }
+
+      h1 {
+        font-size: 42px;
+      }
+
+      .stats,
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-band,
+      .hero-card-content,
+      .project,
+      .card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="nav">
+      <div class="shell nav-inner">
+        <a class="brand" href="#top" aria-label="回到首页">
+          <span class="brand-mark">JM</span>
+          <span>季萌</span>
+        </a>
+        <nav class="nav-links" aria-label="主页导航">
+          <a href="#education">教育</a>
+          <a href="#skills">技能</a>
+          <a href="#projects">项目</a>
+          <a href="#publications">成果</a>
+          <a href="sem.html">SEM 科普</a>
+          <a href="#contact">联系</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="shell hero-grid">
+          <div>
+            <div class="eyebrow">求职意向：长三角 | 拟毕业：2027.06</div>
+            <h1>季萌，结构生物学与 AI 蛋白设计方向博士。</h1>
+            <p class="hero-text">
+              北京大学基础医学院博士候选人，聚焦冷冻电镜结构解析、小型 CRISPR 工具开发、真菌基因组与表观遗传编辑，以及膜蛋白结构功能和理性设计。
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="mailto:1910305233@pku.edu.cn">联系我</a>
+              <a class="button" href="#projects">查看项目经历</a>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="研究方向摘要">
+            <div class="molecule" aria-hidden="true"></div>
+            <div class="hero-card-content">
+              <div class="profile-chip">Cryo-EM · CRISPR · AI Protein Design</div>
+              <h2>从结构机制到蛋白工程，把分子层面的发现推进为可验证工具。</h2>
+              <p>
+                具备蛋白表达纯化、复合物结构解析、深度突变扫描、分子对接、CRISPR 编辑和多组学分析的完整科研链条经验。
+              </p>
+              <div class="stats">
+                <div class="stat">
+                  <strong>5+</strong>
+                  <span>核心技术模块</span>
+                </div>
+                <div class="stat">
+                  <strong>4</strong>
+                  <span>重点科研项目</span>
+                </div>
+                <div class="stat">
+                  <strong>2</strong>
+                  <span>共同一作成果</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="education">
+        <div class="shell">
+          <div class="section-head">
+            <h2>教育背景</h2>
+            <p>长期在基础医学与结构生物学交叉训练中积累实验、计算和医学场景理解能力。</p>
+          </div>
+          <div class="timeline">
+            <article class="timeline-item">
+              <div class="time">2024.09 - 2027.06</div>
+              <div>
+                <h3>北京大学 · 基础医学院 · 结构生物学博士</h3>
+                <p>研究方向覆盖冷冻电镜结构解析、CRISPR 系统工程化、蛋白质理性设计与真菌编辑应用。</p>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <div class="time">2019.09 - 2024.06</div>
+              <div>
+                <h3>北京大学 · 基础医学院 · 基础医学本科</h3>
+                <p>接受基础医学、分子生物学、生物化学与临床轮转训练，具备从机制研究到医学问题识别的综合背景。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="shell">
+          <div class="section-head">
+            <h2>核心技能</h2>
+            <p>能力组合横跨湿实验、结构解析、计算设计和工程验证，适合承担结构机制研究与工具平台开发类工作。</p>
+          </div>
+          <div class="grid three">
+            <article class="card">
+              <div class="meta">Protein Expression & Purification</div>
+              <h3>蛋白表达与纯化</h3>
+              <p>熟悉 E. coli、酵母、昆虫细胞、哺乳动物细胞及丝状真菌表达系统，具备膜蛋白与蛋白-核酸复合物纯化经验。</p>
+              <div class="skills">
+                <span class="tag">FPLC/HPLC</span>
+                <span class="tag">膜蛋白</span>
+                <span class="tag">复合物共纯化</span>
+              </div>
+            </article>
+            <article class="card">
+              <div class="meta">Structural Biology</div>
+              <h3>Cryo-EM 与机制解析</h3>
+              <p>掌握冷冻样品制备、负染、自动化数据收集、三维重构、模型搭建、精修验证与结构可视化。</p>
+              <div class="skills">
+                <span class="tag">CryoSPARC</span>
+                <span class="tag">Relion</span>
+                <span class="tag">Coot/Phenix</span>
+              </div>
+            </article>
+            <article class="card">
+              <div class="meta">AI Protein Design</div>
+              <h3>计算生物学与蛋白设计</h3>
+              <p>使用 RFdiffusion、ProteinMPNN、BindCraft、AlphaFold v2/v3 开展从头设计、结合剂设计和复合物构象分析。</p>
+              <div class="skills">
+                <span class="tag">RFdiffusion</span>
+                <span class="tag">AlphaFold</span>
+                <span class="tag">Docking</span>
+              </div>
+            </article>
+            <article class="card">
+              <div class="meta">Genome Editing</div>
+              <h3>CRISPR 与细胞/真菌工程</h3>
+              <p>掌握 Cas9、dCas9、小型 CRISPR 系统的工具开发与递送，熟悉 KI、KO、精准点突变和转录调控。</p>
+              <div class="skills">
+                <span class="tag">CRISPR-Cas</span>
+                <span class="tag">dCas 调控</span>
+                <span class="tag">真菌工程</span>
+              </div>
+            </article>
+            <article class="card">
+              <div class="meta">Biophysics</div>
+              <h3>分子生物学与生物物理</h3>
+              <p>可完成高通量质粒构建、Gibson Assembly、金门克隆、RT-qPCR、Western Blot、SPR 与 MST 表征。</p>
+              <div class="skills">
+                <span class="tag">SPR/MST</span>
+                <span class="tag">Gibson</span>
+                <span class="tag">RT-qPCR</span>
+              </div>
+            </article>
+            <article class="card">
+              <div class="meta">Bioinformatics</div>
+              <h3>生信分析与编程</h3>
+              <p>具备 RNA-seq 分析流程经验，熟悉 Python、R、C++、Linux、HPC 集群管理与 GPU 加速计算。</p>
+              <div class="skills">
+                <span class="tag">Python/R/C++</span>
+                <span class="tag">RNA-seq</span>
+                <span class="tag">HPC</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="shell">
+          <div class="section-head">
+            <h2>项目经历</h2>
+            <p>项目重点突出“发现-结构-工程化-验证”的完整闭环。</p>
+          </div>
+
+          <article class="project">
+            <div>
+              <div class="meta">成果已处于修回/返修阶段</div>
+              <h3>小型 CRISPR 蛋白结构与功能研究</h3>
+            </div>
+            <ul>
+              <li>基于序列比对构建初筛数据库，融合深度学习聚类与三维结构虚拟筛选，发掘分子量更小、编辑活性更高的新型 Cas 蛋白。</li>
+              <li>建立蛋白-核酸复合物共纯化流程，使用 Cryo-EM 解析高分辨率复合体结构并阐明分子作用机制。</li>
+              <li>以结构机制为指导开展 DMS 与 Rational Design，优化蛋白构象并提升定向编辑活性。</li>
+            </ul>
+          </article>
+
+          <article class="project">
+            <div>
+              <div class="meta">文章撰写中</div>
+              <h3>小型 CRISPR 系统的真菌基因组与表观遗传编辑应用</h3>
+            </div>
+            <ul>
+              <li>利用工程化小型 CRISPR 工具包突破真菌体系递送限制，实现高特异性、低脱靶率的基因敲除与精准点突变。</li>
+              <li>构建基于 CRISPR-dCas 的转录调控系统，进行靶向表观遗传修饰并重塑代谢网络，提高高价值产物表达水平。</li>
+            </ul>
+          </article>
+
+          <article class="project">
+            <div>
+              <div class="meta">文章撰写中</div>
+              <h3>酵母膜蛋白结构解析、功能机制及理性设计</h3>
+            </div>
+            <ul>
+              <li>搭建酿酒酵母、毕赤酵母和哺乳动物细胞等异源表达体系，建立膜蛋白标准化纯化工艺。</li>
+              <li>独立完成冷冻电镜样品制备、数据采集、图像处理、三维重构、模型搭建与精修。</li>
+              <li>结合保守性分析和分子对接改造催化位点与结合口袋，提升底物特异性及亲和力。</li>
+            </ul>
+          </article>
+
+          <article class="project">
+            <div>
+              <div class="meta">成果在投</div>
+              <h3>致病真菌烟曲霉黑色素合成酶结构功能与药物靶点研究</h3>
+            </div>
+            <ul>
+              <li>通过内源表达及异源表达系统解析黑色素合成酶与候选药物小分子的复合物结构。</li>
+              <li>定位关键功能及药物结合氨基酸位点，并通过基因编辑进行体内功能回复与表型验证。</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="publications">
+        <div class="shell">
+          <div class="section-head">
+            <h2>学术成果</h2>
+            <p>以下内容根据简历整理，适合后续补充 DOI、论文链接、预印本或项目图片。</p>
+          </div>
+          <div class="grid two">
+            <article class="card publication">
+              <div class="pub-index">01</div>
+              <div>
+                <h3>Structure-guided discovery and engineering of miniature CRISPR-Cas12m for epigenome editing</h3>
+                <p>Tao Yu, Meng Ji, et al. Nature Structural & Molecular Biology. 共同一作，IF: 12.5，返修送审。</p>
+              </div>
+            </article>
+            <article class="card publication">
+              <div class="pub-index">02</div>
+              <div>
+                <h3>Pyroptosis of Vascular Smooth Muscle Cells as a Potential New Target for Preventing Vascular Diseases</h3>
+                <p>Di, C., Ji, M., et al. Cardiovascular Drugs and Therapy (2024). 共同一作，IF: 4.2。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="shell">
+          <div class="contact-band">
+            <h2>期待加入关注结构机制、蛋白工程与生物技术转化的团队。</h2>
+            <div class="contact-list">
+              <a class="contact-item" href="tel:+8615357525479">
+                <span>电话</span>
+                (+86) 153-5752-5479
+              </a>
+              <a class="contact-item" href="mailto:1910305233@pku.edu.cn">
+                <span>邮箱</span>
+                1910305233@pku.edu.cn
+              </a>
+              <div class="contact-item">
+                <span>微信</span>
+                jimerrrr
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell">© 2026 季萌 · Personal Homepage</div>
+    </footer>
+  </div>
+</body>
+</html>
+

@@ -1,0 +1,16 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760" role="img" aria-labelledby="title desc">
+  <title id="title">背散射电子像 BSE 衬度原理</title><desc id="desc">高原子序数区域产生更多背散射电子，在 BSE 图像中更亮。</desc>
+  <defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10 Z" fill="#14201d"/></marker><marker id="orange" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10 Z" fill="#d88a2d"/></marker></defs>
+  <rect width="1100" height="760" fill="#f7f8f5"/><text x="215" y="72" font-family="Microsoft YaHei, PingFang SC, Arial" font-size="44" font-weight="800" fill="#14201d">背散射电子像（BSE）衬度原理</text>
+  <g font-family="Microsoft YaHei, PingFang SC, Arial" fill="#14201d">
+    <text x="515" y="140" font-size="28" font-weight="800">电子束</text><line x1="550" y1="165" x2="550" y2="280" stroke="#14201d" stroke-width="5" marker-end="url(#arrow)"/>
+    <g transform="translate(760 105) rotate(28)"><rect x="0" y="0" width="86" height="118" rx="18" fill="#dfe7e6" stroke="#14201d" stroke-width="3"/><ellipse cx="43" cy="20" rx="32" ry="16" fill="#f7f8f5" stroke="#14201d" stroke-width="3"/><ellipse cx="43" cy="20" rx="18" ry="8" fill="#5a6762"/></g><text x="730" y="142" font-size="26" font-weight="800">BSE 探测器</text>
+    <path d="M105 350 L550 250 L995 350 L550 450 Z" fill="#bcd7ec" stroke="#14201d" stroke-width="3"/><path d="M550 250 L995 350 L550 450 Z" fill="#4e8ec4" opacity="0.95" stroke="#14201d" stroke-width="3"/>
+    <text x="255" y="385" font-size="30" font-weight="800">低原子序数</text><text x="310" y="425" font-family="Arial" font-size="24" font-weight="700">Low Z</text><text x="685" y="385" font-size="30" font-weight="800" fill="#fff">高原子序数</text><text x="742" y="425" font-family="Arial" font-size="24" font-weight="700" fill="#fff">High Z</text>
+    <path d="M535 292 C430 242 335 220 245 170" fill="none" stroke="#d88a2d" stroke-width="5" marker-end="url(#orange)" opacity="0.65"/><path d="M552 292 C650 210 750 180 870 145" fill="none" stroke="#d88a2d" stroke-width="5" marker-end="url(#orange)"/><path d="M572 300 C680 235 755 210 884 175" fill="none" stroke="#d88a2d" stroke-width="5" marker-end="url(#orange)"/><path d="M590 310 C695 270 762 250 895 218" fill="none" stroke="#d88a2d" stroke-width="5" marker-end="url(#orange)"/>
+    <text x="70" y="245" font-size="26" font-weight="800">少量背散射电子</text><text x="798" y="265" font-size="26" font-weight="800">大量背散射电子</text>
+    <line x1="315" y1="470" x2="315" y2="520" stroke="#14201d" stroke-width="4" marker-end="url(#arrow)"/><line x1="785" y1="470" x2="785" y2="520" stroke="#14201d" stroke-width="4" marker-end="url(#arrow)"/>
+    <rect x="135" y="535" width="830" height="130" fill="#f9f9f7" stroke="#14201d" stroke-width="3"/><rect x="135" y="535" width="415" height="130" fill="#3a3d3b"/><rect x="550" y="535" width="415" height="130" fill="#f5f5f3"/><text x="280" y="612" font-size="32" font-weight="800" fill="#fff">暗区域</text><text x="700" y="612" font-size="32" font-weight="800">亮区域</text>
+    <path d="M135 700 L940 700 L940 675 L1025 720 L940 755 L940 730 L135 730 Z" fill="#f7f8f5" stroke="#14201d" stroke-width="3"/><text x="290" y="724" font-size="30" font-weight="800">原子序数越高，背散射越强，图像越亮</text>
+  </g>
+</svg>

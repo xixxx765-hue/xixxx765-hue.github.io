@@ -1,0 +1,493 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>扫描电子显微镜 SEM 入门 | 季萌</title>
+  <meta name="description" content="面向科研入门者的扫描电子显微镜 SEM 讲解页面：原理、信号、样品制备、参数调节、常见伪影与应用场景。">
+  <style>
+    :root {
+      --bg: #f7f8f5;
+      --ink: #14201d;
+      --muted: #5a6762;
+      --line: #dce3dc;
+      --panel: #ffffff;
+      --accent: #1f7668;
+      --accent-2: #b9522f;
+      --soft: #e7f1ed;
+      --soft-2: #f2ebe5;
+      --shadow: 0 18px 45px rgba(20, 32, 29, 0.08);
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(31, 118, 104, 0.16), transparent 34rem),
+        linear-gradient(180deg, #fbfcf9 0%, var(--bg) 48%, #fff 100%);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(18px);
+      background: rgba(247, 248, 245, 0.78);
+      border-bottom: 1px solid rgba(220, 227, 220, 0.8);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 68px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 0.02em; }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), #244d48);
+      box-shadow: 0 10px 24px rgba(31, 118, 104, 0.22);
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 20px; color: var(--muted); font-size: 14px; white-space: nowrap; }
+    .nav-links a:hover { color: var(--accent); }
+
+    .hero { padding: 74px 0 56px; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(360px, 1.08fr);
+      gap: 46px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .eyebrow::before { content: ""; width: 30px; height: 2px; background: var(--accent); }
+
+    h1, h2, h3, p { margin: 0; }
+
+    h1 { max-width: 740px; font-size: clamp(40px, 5.8vw, 72px); line-height: 1.05; letter-spacing: 0; }
+    h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; }
+    h3 { font-size: 20px; line-height: 1.35; }
+
+    .hero-text { max-width: 680px; margin-top: 24px; color: var(--muted); font-size: 18px; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      font-weight: 800;
+      transition: 0.2s ease;
+    }
+
+    .button.primary { color: #fff; background: var(--accent); border-color: var(--accent); box-shadow: 0 14px 30px rgba(31, 118, 104, 0.22); }
+    .button:hover { transform: translateY(-2px); }
+
+    .hero-visual {
+      position: relative;
+      overflow: hidden;
+      min-height: 520px;
+      border-radius: 8px;
+      background: #10211f;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-visual img { width: 100%; height: 520px; object-fit: cover; }
+
+    .visual-caption {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .caption-item {
+      padding: 14px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      color: #fff;
+      background: rgba(16, 33, 31, 0.68);
+      backdrop-filter: blur(12px);
+    }
+
+    .caption-item strong { display: block; font-size: 20px; }
+    .caption-item span { color: rgba(255,255,255,0.72); font-size: 12px; }
+
+    section { padding: 64px 0; }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .section-head p { max-width: 600px; color: var(--muted); }
+
+    .grid { display: grid; gap: 18px; }
+    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .card {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255,255,255,0.88);
+      box-shadow: 0 10px 28px rgba(20, 32, 29, 0.04);
+    }
+
+    .card p, .card li { color: var(--muted); }
+    .card ul { margin: 14px 0 0; padding-left: 20px; }
+    .card li + li { margin-top: 8px; }
+
+    .meta { margin-bottom: 10px; color: var(--accent); font-size: 13px; font-weight: 800; }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .step {
+      position: relative;
+      min-height: 168px;
+      padding: 20px;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(150deg, #173632, #1f7668);
+      box-shadow: 0 12px 30px rgba(31, 118, 104, 0.12);
+    }
+
+    .step-number { color: rgba(255,255,255,0.62); font-size: 13px; font-weight: 800; }
+    .step h3 { margin-top: 28px; font-size: 18px; }
+    .step p { margin-top: 8px; color: rgba(255,255,255,0.74); font-size: 14px; }
+
+    .compare {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 10px 28px rgba(20, 32, 29, 0.04);
+    }
+
+    .compare th, .compare td { padding: 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .compare th { color: #fff; background: #173632; }
+    .compare tr:last-child td { border-bottom: 0; }
+    .compare td { color: var(--muted); }
+    .compare td:first-child { color: var(--ink); font-weight: 800; }
+
+    .note-band {
+      padding: 34px;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(135deg, #173632, #1f7668);
+      box-shadow: var(--shadow);
+    }
+
+    .note-band p { max-width: 850px; margin-top: 12px; color: rgba(255,255,255,0.76); }
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .figure-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255,255,255,0.9);
+      box-shadow: 0 10px 28px rgba(20, 32, 29, 0.04);
+    }
+
+    .figure-card.wide { grid-column: 1 / -1; }
+    .figure-card img { width: 100%; height: auto; background: #f7f8f5; }
+
+    .figure-caption {
+      padding: 18px 20px 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .figure-caption h3 { margin-bottom: 8px; }
+    .figure-caption p { color: var(--muted); }
+
+    .inline-figure {
+      margin: 0 0 24px;
+    }
+
+    .inline-figure + .grid,
+    .inline-figure + .process,
+    .grid + .inline-figure {
+      margin-top: 24px;
+    }
+
+    .paired-figures {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+
+    footer { padding: 28px 0 46px; color: var(--muted); font-size: 14px; text-align: center; }
+
+    @media (max-width: 980px) {
+      .hero-grid, .grid.two, .grid.three, .process, .figure-grid, .paired-figures { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 10px; }
+      .hero-visual, .hero-visual img { min-height: 420px; height: 420px; }
+      .visual-caption { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .shell { width: min(100% - 28px, 1120px); }
+      .nav-inner { min-height: 62px; }
+      .nav-links { display: none; }
+      .hero { padding: 52px 0 40px; }
+      h1 { font-size: 40px; }
+      .card, .step, .note-band { padding: 20px; }
+      .compare { display: block; overflow-x: auto; }
+      .hero-visual, .hero-visual img { min-height: 360px; height: 360px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="shell nav-inner">
+      <a class="brand" href="index.html" aria-label="回到个人主页">
+        <span class="brand-mark">JM</span>
+        <span>季萌</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="index.html">主页</a>
+        <a href="#principle">原理</a>
+        <a href="#signals">信号</a>
+        <a href="#sample">样品</a>
+        <a href="#parameters">参数</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <div class="eyebrow">Microscopy Explainer</div>
+          <h1>扫描电子显微镜：用电子束阅读表面微观世界。</h1>
+          <p class="hero-text">
+            SEM 将聚焦电子束逐点扫过样品表面，并收集二次电子、背散射电子或特征 X 射线等信号，把纳米到微米尺度的形貌、成分和结构差异转化成图像。
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#principle">看工作原理</a>
+            <a class="button" href="index.html">返回个人主页</a>
+          </div>
+        </div>
+        <aside class="hero-visual" aria-label="SEM 风格显微图像">
+          <img src="assets/sem-hero.png" alt="扫描电子显微镜风格的微纳结构图像">
+          <div class="visual-caption" aria-hidden="true">
+            <div class="caption-item"><strong>nm-μm</strong><span>观察尺度</span></div>
+            <div class="caption-item"><strong>SE/BSE</strong><span>形貌与衬度</span></div>
+            <div class="caption-item"><strong>EDS</strong><span>元素分析</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <section id="principle">
+      <div class="shell">
+        <div class="section-head">
+          <h2>SEM 到底在看什么？</h2>
+          <p>它不是用透镜收集可见光，而是用电磁透镜聚焦电子束。图像亮暗来自电子-样品相互作用产生的信号强弱。</p>
+        </div>
+        <article class="figure-card inline-figure">
+          <img src="assets/sem-workflow.svg" alt="SEM 基本原理与工作流程图">
+          <div class="figure-caption">
+            <h3>先看整条成像链条</h3>
+            <p>电子枪产生电子束，电磁透镜把电子束聚焦到样品表面；扫描线圈控制电子束逐点扫过样品，探测器把收集到的信号送入放大器，最终转成屏幕上的扫描图像。</p>
+          </div>
+        </article>
+        <div class="process">
+          <article class="step"><div class="step-number">01</div><h3>电子枪发射</h3><p>热场发射或钨灯丝产生电子，经过加速电压获得能量。</p></article>
+          <article class="step"><div class="step-number">02</div><h3>电磁透镜聚焦</h3><p>聚光镜和物镜把电子束压缩到很小的探针直径。</p></article>
+          <article class="step"><div class="step-number">03</div><h3>逐点扫描</h3><p>扫描线圈控制电子束按像素顺序扫过样品表面。</p></article>
+          <article class="step"><div class="step-number">04</div><h3>信号收集</h3><p>探测器记录二次电子、背散射电子或 X 射线等信号。</p></article>
+          <article class="step"><div class="step-number">05</div><h3>重建图像</h3><p>每个扫描点的信号强度对应一个像素亮度，形成 SEM 图像。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="signals">
+      <div class="shell">
+        <div class="section-head">
+          <h2>三类最常用信号</h2>
+          <p>理解信号来源，比记住仪器名更重要。不同探测器回答的是不同科学问题。</p>
+        </div>
+        <article class="figure-card inline-figure">
+          <img src="assets/sem-signal.svg" alt="SEM 信号产生机制图">
+          <div class="figure-caption">
+            <h3>同一次电子束轰击，会产生不同信息</h3>
+            <p>浅表层逸出的二次电子主要反映表面形貌；更深相互作用体积中产生的背散射电子带来成分衬度；特征 X 射线则用于 EDS 元素分析。</p>
+          </div>
+        </article>
+        <div class="grid three">
+          <article class="card">
+            <div class="meta">Secondary Electrons</div>
+            <h3>二次电子：看表面形貌</h3>
+            <p>二次电子来自样品表层几纳米区域，对表面起伏、边缘和细小纹理特别敏感，是最常见的 SEM 成像模式。</p>
+          </article>
+          <article class="card">
+            <div class="meta">Backscattered Electrons</div>
+            <h3>背散射电子：看成分衬度</h3>
+            <p>原子序数越高，背散射信号通常越强，因此重元素区域更亮。它适合观察多相材料、矿物或金属夹杂。</p>
+          </article>
+          <article class="card">
+            <div class="meta">Energy Dispersive X-ray</div>
+            <h3>EDS：看元素组成</h3>
+            <p>电子束激发样品产生特征 X 射线，EDS 可做点分析、线扫和元素面分布，但轻元素与痕量元素定量需要谨慎。</p>
+          </article>
+        </div>
+        <div class="paired-figures">
+          <article class="figure-card">
+            <img src="assets/sem-bse-contrast.svg" alt="BSE 背散射电子衬度原理图">
+            <div class="figure-caption">
+              <h3>BSE 为什么能看成分衬度</h3>
+              <p>高原子序数区域更容易产生背散射电子，所以在 BSE 图像中通常更亮；低原子序数区域信号较弱，图像更暗。</p>
+            </div>
+          </article>
+          <article class="figure-card">
+            <img src="assets/sem-eds-modes.svg" alt="EDS 点扫线扫面扫分析模式图">
+            <div class="figure-caption">
+              <h3>EDS 怎么回答元素问题</h3>
+              <p>点扫适合判断单个颗粒或位置的元素组成；线扫适合观察跨界面变化；面扫适合展示元素在区域内的二维分布。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sample">
+      <div class="shell">
+        <div class="section-head">
+          <h2>样品制备决定图像上限</h2>
+          <p>SEM 最怕充电、污染、脱水塌陷和束流损伤。制样目标是稳定、干燥、导电，并保留真实结构。</p>
+        </div>
+        <div class="grid two">
+          <article class="card">
+            <div class="meta">Biological Samples</div>
+            <h3>生物样品</h3>
+            <ul>
+              <li>常用固定、梯度脱水、临界点干燥或冷冻制样，以减少结构塌陷。</li>
+              <li>不导电样品通常需要喷金、喷铂或喷碳，但镀膜过厚会遮盖细节。</li>
+              <li>低真空或环境 SEM 可降低部分样品的导电要求。</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="meta">Materials & Devices</div>
+            <h3>材料与器件样品</h3>
+            <ul>
+              <li>断面、抛光和离子束切割会显著影响截面质量。</li>
+              <li>粉末样品要固定牢固，避免被束流或真空抽走。</li>
+              <li>做 EDS 时应避免样品台、导电胶或镀膜材料带来的元素干扰。</li>
+            </ul>
+          </article>
+        </div>
+        <article class="figure-card inline-figure">
+          <img src="assets/sem-charging.svg" alt="喷金处理避免荷电效应图">
+          <div class="figure-caption">
+            <h3>为什么不导电样品常要喷金</h3>
+            <p>绝缘样品在电子束照射下容易积累电荷，造成漂移、局部过亮、放电条纹和图像畸变。薄金属导电层可以把电荷导走，让表面形貌更稳定、更清晰。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="parameters">
+      <div class="shell">
+        <div class="section-head">
+          <h2>参数怎么调？</h2>
+          <p>SEM 成像是在分辨率、信噪比、束流损伤、景深和元素激发之间做平衡。</p>
+        </div>
+        <table class="compare" aria-label="SEM 参数速查表">
+          <thead>
+            <tr><th>参数</th><th>调高通常带来</th><th>需要注意</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>加速电压</td><td>穿透更深、背散射和 X 射线信号更强</td><td>表面敏感性下降，生物样品和聚合物更易损伤或充电</td></tr>
+            <tr><td>束流</td><td>信号更强，EDS 更容易采集</td><td>分辨率可能下降，热损伤和污染风险上升</td></tr>
+            <tr><td>工作距离</td><td>更大景深，利于部分探测器几何</td><td>过大时高分辨成像能力下降</td></tr>
+            <tr><td>扫描速度</td><td>慢扫可提高信噪比</td><td>漂移、充电和污染会在长时间扫描中变明显</td></tr>
+            <tr><td>样品倾角</td><td>增强地形感，适合观察侧壁或断面</td><td>尺寸测量和元素定量会受几何影响</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell">
+        <div class="section-head">
+          <h2>常见误区</h2>
+          <p>漂亮图像不等于真实结论。SEM 数据解读要同时看制样、成像参数和对照实验。</p>
+        </div>
+
+        <div class="grid three">
+          <article class="card"><h3>把充电当结构</h3><p>局部过亮、条纹或图像漂移常由非导电样品充电导致，不一定是样品真实形貌。</p></article>
+          <article class="card"><h3>把镀膜当细节</h3><p>金属镀层会改善导电性，但颗粒感和覆盖层也可能改变纳米尺度表面纹理。</p></article>
+          <article class="card"><h3>把 EDS 当绝对定量</h3><p>EDS 受样品厚度、表面粗糙、峰重叠和基体效应影响，精确定量需要标准样和校正。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell">
+        <div class="note-band">
+          <h2>一句话记住 SEM</h2>
+          <p>SEM 的优势是快速获得高景深的表面形貌图像，并可结合 BSE 与 EDS 获得成分信息；它的核心限制也很明确：主要看表面，真空和电子束会改变脆弱样品，制样质量常常比仪器参数更决定结果。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">© 2026 季萌 · SEM Explainer</div>
+  </footer>
+</body>
+</html>
+
+
+
